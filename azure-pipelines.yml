@@ -1,0 +1,22 @@
+trigger:
+  - main
+
+pool:
+  name: New-Pool  # Your self-hosted Linux agent pool
+
+steps:
+  # Step 1: Check Ansible version
+  - script: |
+      echo "Checking Ansible version..."
+      ansible --version
+    displayName: "Check Ansible Version"
+  # Step 3: Run the Ansible playbook
+#  - script: |
+#      cd $(Build.SourcesDirectory)
+#      ansible-playbook roles/install_pywinrm.yml
+#    displayName: "Run Ansible Role for pywinrm Installation"
+
+  - script: |
+      cd $(Build.SourcesDirectory)
+      ansible-playbook roles/version-check.yml
+    displayName: "To Test pywinrm installed or not"

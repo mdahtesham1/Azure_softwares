@@ -1,0 +1,41 @@
+---
+# Step 1: Check if pywinrm is installed globally
+- name: Check pywinrm details
+  command: pip show pywinrm
+  register: pywinrm_check
+  ignore_errors: yes
+  changed_when: false
+
+- name: Print pywinrm details if installed
+  debug:
+    msg: "{{ pywinrm_check.stdout }}"
+  when: pywinrm_check.rc == 0
+  
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+- name: Install python3-venv and python3-pip
+  apt:
+    name:
+      - python3-venv
+      - python3-pip
+    state: present
+
+- name: Create virtual environment for pywinrm
+  command: python3 -m venv {{ pywinrm_venv_path }}
+  args:
+    creates: "{{ pywinrm_venv_path }}"
+
+- name: Install pywinrm in virtual environment
+  pip:
+    name: pywinrm
+    virtualenv: "{{ pywinrm_venv_path }}"
+
+- name: Show pywinrm details using pip show
+  command: "{{ pywinrm_venv_path }}/bin/pip show pywinrm"
+  register: pywinrm_info
+
+- name: Print pywinrm details
+  debug:
+    var: pywinrm_info.stdout

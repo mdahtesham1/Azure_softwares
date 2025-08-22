@@ -1,0 +1,2 @@
+---
+pywinrm_venv_path: "{{ ansible_env.HOME }}/pywinrm-env"

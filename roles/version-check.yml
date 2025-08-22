@@ -1,0 +1,17 @@
+---
+- name: Check if pywinrm is installed on localhost
+  hosts: localhost
+  gather_facts: no
+  become: yes  # Add this if root access is needed
+  tasks:
+
+    - name: Check if pywinrm is installed globally
+      command: pip show pywinrm
+      register: pywinrm_check
+      ignore_errors: yes
+      changed_when: false
+
+    - name: Print pywinrm details if installed
+      debug:
+        msg: "{{ pywinrm_check.stdout }}"
+      when: pywinrm_check.rc == 0

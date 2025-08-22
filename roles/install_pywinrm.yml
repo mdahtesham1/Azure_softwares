@@ -1,0 +1,6 @@
+---
+- name: Install PyWinRM on target host
+  hosts: localhost
+  become: yes
+  roles:
+    - pywinrm
